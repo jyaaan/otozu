@@ -50,7 +50,7 @@ class AudioSpectrogramConverter:
         y, sr = librosa.load(input_path, sr=self.config.sample_rate)
 
         # Generate mel spectrogram
-        mel_spec = librosa.feature.melspectrogram9(
+        mel_spec = librosa.feature.melspectrogram(
             y=y,
             sr=sr,
             n_fft=self.config.n_fft,
@@ -146,5 +146,5 @@ class AudioSpectrogramConverter:
             hop_length=self.config.hop_length,
             n_fft=self.config.n_fft,
         )
-        sr.write(output_path, audio, sr)
+        sf.write(output_path, audio, int(sr))
         return output_path
